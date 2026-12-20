@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes de podcasts</title>
+<meta name="claude:search" content="Biblioteca personal de apuntes de podcasts con aspecto de catálogo: fondo beige, tarjetas negras con borde amarillo y letras gruesas. Filas de carátulas por tema, buscador y una ficha por podcast con pestañas: de qué trata, ideas principales, qué aplicar y cómo sirve en emprendimiento, trabajo y vida personal. Otros nombres: blog de notas, estante de podcasts, repositorio de resúmenes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Idea de diseño: papel beige con líneas finas, tarjetas negras con borde superior amarillo y sombra dura; letras gruesas y etiquetas en mono. */
+:root{
+  --paper:#ddd6c1; --ink:#0b0b0b; --yellow:#f6c915; --olive:#4b4f3d; --cream:#f3eedd; --dim:#b9b39d; --card-2:#17170f;
+  --display:"Nunito","Trebuchet MS",Arial,sans-serif; --r:18px;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"Nunito","Trebuchet MS",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+body{background-image:repeating-linear-gradient(0deg,rgb(0 0 0 / .05) 0 1px,transparent 1px 4px);min-height:100vh;padding-bottom:56px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+header,main{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding-top:40px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--yellow);text-shadow:3px 3px 0 var(--ink)}
+.sub{max-width:52ch;font-size:1.1rem;margin:14px 0 24px}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;max-width:420px;background:var(--cream);border:2px solid var(--ink);color:var(--ink);padding:11px 20px;font:inherit;border-radius:999px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:transparent;border:2px solid var(--ink);color:var(--ink);padding:8px 18px;font-family:var(--mono);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--yellow);box-shadow:4px 4px 0 var(--ink)}
+.row{margin-top:40px}
+.row-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.row h2{font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:12px;flex:1}
+.row h2::after{content:"";flex:1;border-top:2px dotted var(--ink);opacity:.5}
+.nav{display:flex;gap:8px}
+.nav button{width:36px;height:36px;border:0;background:var(--ink);color:var(--yellow);font-size:1.2rem;cursor:pointer;box-shadow:3px 3px 0 var(--olive);border-radius:50%}
+.scroller{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 22px 2px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.card{flex:0 0 auto;width:min(270px,76vw);min-width:0;scroll-snap-align:start;background:var(--ink);color:var(--cream);border:0;border-top:5px solid var(--yellow);box-shadow:7px 7px 0 var(--olive);cursor:pointer;text-align:left;font:inherit;padding:0;border-radius:var(--r);overflow:hidden;transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px)}
+.poster{height:160px;position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;background-color:#16160e;background-size:cover;background-position:center}
+.poster.has-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .1),rgb(0 0 0 / .82))}
+.poster>*{position:relative}
+.num{font-family:var(--display);font-weight:900;font-size:3.4rem;line-height:.9;color:var(--yellow)}
+.tag{font-family:var(--mono);font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+.info{padding:14px 16px 18px}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.25;margin:0 0 8px}
+.card p{margin:0;color:var(--dim);font-size:.9rem}
+.empty{padding:40px 0;font-weight:600}
+/* ficha */
+.overlay{position:fixed;inset:0;background:rgb(18 18 10 / .82);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px;z-index:10}
+.overlay.open{display:flex}
+.sheet{background:var(--ink);color:var(--cream);border-top:6px solid var(--yellow);box-shadow:9px 9px 0 var(--olive);width:min(940px,100%);border-radius:24px;overflow:hidden}
+.sheet-top{padding:26px 24px 18px;position:relative;background-size:cover;background-position:center}
+.sheet-top.has-cover{background-image:linear-gradient(180deg,rgb(11 11 11 / .55),rgb(11 11 11 / .95)),var(--cover)}
+.close{position:absolute;top:12px;right:12px;background:var(--yellow);color:var(--ink);border:0;width:38px;height:38px;font-size:1.1rem;font-weight:700;cursor:pointer;border-radius:50%}
+.sheet h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.18;letter-spacing:0;margin:6px 48px 10px 0;text-wrap:balance}
+.meta{color:var(--dim);font-size:.92rem;margin:0}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--olive);padding:0 16px;overflow-x:auto}
+.tab{background:none;border:0;color:var(--dim);font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:9px 18px;margin:8px 0;cursor:pointer;white-space:nowrap;border-radius:999px}
+.tab[aria-selected="true"]{background:var(--yellow);color:var(--ink)}
+.panel{padding:22px 24px 30px}
+.panel p{max-width:68ch;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.pill{background:var(--card-2);border-top:3px solid var(--yellow);padding:16px;border-radius:16px}
+.pill .k{font-family:var(--display);font-weight:900;font-size:2.3rem;line-height:1;color:var(--yellow)}
+.pill h4{margin:6px 0 8px;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.pill .d{margin:0 0 10px;color:var(--dim);font-size:.92rem}
+.pill .i{margin:0;font-size:.92rem;border-left:3px solid var(--yellow);padding-left:10px}
+ol.todo{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+ol.todo li{counter-increment:n;background:var(--card-2);padding:14px 16px 14px 60px;position:relative;border-radius:16px}
+ol.todo li::before{content:counter(n);position:absolute;left:16px;top:8px;font-family:var(--display);font-weight:900;font-size:1.9rem;color:var(--yellow)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.area{background:var(--card-2);border-top:3px solid var(--yellow);padding:16px;border-radius:16px}
+.area h4{margin:0 0 10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+.area ul{margin:0;padding-left:18px;display:grid;gap:10px;font-size:.95rem}
+.note{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.04em;margin-top:16px}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);text-decoration:none;padding:10px 16px;font-family:var(--mono);font-weight:700;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 var(--olive);border-radius:999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:520px){.nav{display:none}.panel{padding:18px 16px 26px}.sheet-top{padding:22px 16px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Mi biblioteca</p>
+  <h1>Mis podcasts<span>.</span></h1>
+  <p class="sub">Lo que escucho, resumido, y cómo me sirve a mí.</p>
+  <div class="tools">
+    <input id="q" class="search" type="search" placeholder="Buscar por tema, persona o idea" aria-label="Buscar podcasts">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+  </div>
+</header>
+<main id="rows"></main>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-top" id="top">
+      <button class="close" id="close" aria-label="Cerrar">✕</button>
+      <span class="tag" id="sheet-tag"></span>
+      <h2 id="sheet-title"></h2>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</div>
+
+<script>
+/* Para agregar un podcast: copiar un objeto y pegarlo justo antes de la marca PODCASTS_END. Si tiene portada, agregar cover:"covers/002.jpg". */
+const PODCASTS = [
+{
+  n:"001",
+  cover:"covers/001.jpg",
+  titulo:"Planeamiento estratégico para empresas y emprendedores con Carlos Niezen",
+  corto:"Planeamiento estratégico con Carlos Niezen",
+  canal:"Ximena Delgado · episodio 165 · 1 h 3 min",
+  url:"https://www.youtube.com/watch?v=FiRaKQ2Bt_E",
+  fecha:"20/12/2026",
+  tema:"Estrategia",
+  entrevistado:"Carlos Niezen, CEO de Kasnet (empresa de pagos), exconsultor de estrategia y autor de Mentalidad Estratégica.",
+  resumen:"Explica STRATEGIC, su método para planear una empresa uniendo estrategia clásica, datos y tecnología (IA). Tiene 9 pilares, agrupados en 3 bloques: estrategia, ejecución e innovación continua.",
+  nota:"Resumen hecho con Gemini, sin contrastar con el audio.",
+  pilaresTitulo:"Los 9 pilares de STRATEGIC",
+  pilares:[
+    {k:"S", t:"Strategy · estrategia", d:"Decidir dónde competir (producto, segmento, canal, geografía, propuesta de valor) y cómo diferenciarte.", i:"Enfócate en tu core y decide qué no harás. Diferénciate con capacidades difíciles de copiar, no solo con el producto."},
+    {k:"T", t:"Tactics · tácticas", d:"Convertir la estrategia en acciones concretas.", i:"Agrúpalas en 3 a 5 macroproyectos. Kasnet pasó de 39 proyectos a 5."},
+    {k:"R", t:"Resources · recursos", d:"Asignar personas, dinero y tiempo a cada proyecto.", i:"Sin recursos asignados, el plan se queda en el papel. Mide en qué se va el tiempo."},
+    {k:"A", t:"Analytics · analítica", d:"Ordenar los datos y medir.", i:"Una sola versión de cada dato. Pocos KPIs: en una pyme, uno financiero y uno de ventas. “Dato mata relato.”"},
+    {k:"T", t:"Technology · tecnología", d:"Elegir la infraestructura (nube o propia) y qué automatizar con software, IA o agentes.", i:"Hay herramientas baratas para pymes. La IA ayuda, pero no reemplaza el criterio humano."},
+    {k:"E", t:"Execution · ejecución", d:"Pasar el plan a un calendario con fechas y responsables.", i:"Pilotos primero. Revisión trimestral (seguir o cancelar), mensual y, en Kasnet, semanal."},
+    {k:"G", t:"Governance · gobernanza", d:"Definir quién patrocina, quién es dueño y quién decide.", i:"Nadie decide solo atrasarse: debe explicarlo. En equipos de 2 o 3 basta con saber quién hace qué."},
+    {k:"I", t:"Innovation · innovación", d:"Preparar lo que viene después de las primeras iniciativas.", i:"Pensar a 6 y 12 meses. Tener presupuesto para experimentar y pasar de idea a prototipo."},
+    {k:"C", t:"Culture · cultura", d:"Lo que hace la gente cuando nadie la supervisa.", i:"Define 3 a 5 valores y da el ejemplo como fundador. Principio: “no vengas a quejarte”; quien se queja se hace responsable de la solución."}
+  ],
+  aplicar:[
+    "Enfócate. Con muchas ideas, elige tu core y decide qué no hacer.",
+    "Pregunta a tus clientes por qué te compran. Si el 70 u 80 % coincide en una o dos razones, vas bien. Si dan diez, hay un problema.",
+    "Diferénciate en pocas cosas. Según Niezen, las empresas más rentables que estudió se diferenciaban en máximo 2.",
+    "Cuida toda la experiencia, no solo el producto (el ambiente, el trato). Ejemplos: Starbucks y Vocera.",
+    "Trabaja con 3 a 5 macroproyectos. Plan a 3-5 años, ajuste anual, revisión trimestral, seguimiento semanal.",
+    "Mide poco y con datos. Elige 2 KPIs, no 200.",
+    "Usa herramientas baratas (nube desde unos 20 soles al mes, Shopify, suscripciones a Claude, Gemini o ChatGPT).",
+    "Equipos pequeños: no esperes a enero. Elige 3 macroobjetivos al año y dedica unos 4 meses a cada uno con todo el equipo."
+  ],
+  sirve:{
+    "Emprendimiento":[
+      "De tus ideas con IA, elige una sola: un servicio, un segmento y un canal. Escribe qué NO harás los primeros 3 meses.",
+      "Convierte tu plan en 3 macroproyectos con un indicador cada uno (por ejemplo: 10 clientes entrevistados, primer prototipo, primeras ventas).",
+      "Pregunta a 10 clientes potenciales por qué comprarían. Si 7 u 8 coinciden en una razón, ahí está tu diferenciación."
+    ],
+    "Trabajo":[
+      "Revisa si distintas áreas reportan cifras distintas del mismo dato y propón una definición única por indicador.",
+      "Reduce los reportes a 1 o 2 indicadores por área y arma un tablero simple en Excel con ayuda de IA para mostrar valor rápido.",
+      "Usa el ritmo semanal, mensual y trimestral en tus propios proyectos de análisis. Tu experiencia en logística te da ejemplos reales."
+    ],
+    "Personal":[
+      "Elige 3 macroobjetivos para 2027 (por ejemplo: titulación, empleo, emprendimiento) y dedica unos 4 meses a cada uno.",
+      "Haz una revisión personal cada trimestre: qué sigue, qué se cancela.",
+      "Aplica “no vengas a quejarte”: cuando veas un problema, llega con una propuesta de solución."
+    ]
+  },
+  notaSirve:"Sugerencias de Claude según tu perfil. Ajústalas a tu situación."
+}
+/*PODCASTS_END*/
+];
+
+const $ = (s, el=document) => el.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let filtroTema = "", consulta = "", abierto = null, lastFocus = null;
+
+function textoDe(p){
+  return [p.titulo,p.tema,p.entrevistado,p.resumen,...(p.pilares||[]).flatMap(x=>[x.t,x.d,x.i]),...(p.aplicar||[]),...Object.values(p.sirve||{}).flat()].join(" ").toLowerCase();
+}
+
+function pintarChips(){
+  const temas = [...new Set(PODCASTS.map(p=>p.tema))];
+  const box = $("#chips"); box.replaceChildren();
+  for (const t of ["", ...temas]) {
+    const b = el("button","chip", t || "Todos"); b.type = "button";
+    b.setAttribute("aria-pressed", String(filtroTema === t));
+    b.addEventListener("click", () => { filtroTema = t; pintarChips(); pintarFilas(); });
+    box.append(b);
+  }
+}
+
+function tarjeta(p){
+  const b = el("button","card"); b.type = "button";
+  const poster = el("div","poster");
+  if (p.cover) { poster.classList.add("has-cover"); poster.style.backgroundImage = 'url("' + p.cover + '")'; }
+  poster.append(el("span","num",p.n), el("span","tag",p.tema));
+  const info = el("div","info"); info.append(el("h3",null,p.corto || p.titulo), el("p",null,p.entrevistado.split(",")[0]));
+  b.append(poster, info);
+  b.addEventListener("click", () => abrir(p, b));
+  return b;
+}
+
+function pintarFilas(){
+  const main = $("#rows"); main.replaceChildren();
+  const lista = PODCASTS.filter(p => (!filtroTema || p.tema === filtroTema) && textoDe(p).includes(consulta));
+  if (!lista.length) { main.append(el("p","empty","No hay podcasts con ese filtro.")); return; }
+  const temas = [...new Set(lista.map(p=>p.tema))];
+  temas.forEach((t, idx) => {
+    const row = el("section","row"), head = el("div","row-head");
+    head.append(el("h2",null,String(idx+1).padStart(2,"0") + " — " + t));
+    const nav = el("div","nav"), prev = el("button",null,"‹"), next = el("button",null,"›");
+    prev.type = next.type = "button"; prev.setAttribute("aria-label","Anterior"); next.setAttribute("aria-label","Siguiente");
+    nav.append(prev,next); head.append(nav);
+    const sc = el("div","scroller");
+    lista.filter(p=>p.tema===t).forEach(p => sc.append(tarjeta(p)));
+    prev.addEventListener("click", () => sc.scrollBy({left:-520,behavior:"smooth"}));
+    next.addEventListener("click", () => sc.scrollBy({left:520,behavior:"smooth"}));
+    row.append(head, sc); main.append(row);
+  });
+}
+
+const PESTANAS = [["resumen","De qué trata"],["pilares","Ideas principales"],["aplicar","Qué aplicar"],["sirve","Cómo me sirve"]];
+
+function contenido(p, id){
+  const f = document.createDocumentFragment();
+  if (id === "resumen") {
+    f.append(el("p",null,p.resumen));
+    const a = el("a","btn","Ver el video en YouTube"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; f.append(a);
+    if (p.nota) f.append(el("p","note",p.nota));
+  } else if (id === "pilares") {
+    f.append(el("p",null,p.pilaresTitulo || "Ideas principales"));
+    const g = el("div","grid");
+    for (const x of p.pilares) {
+      const c = el("div","pill"); c.append(el("div","k",x.k), el("h4",null,x.t), el("p","d",x.d), el("p","i",x.i)); g.append(c);
+    }
+    f.append(g);
+  } else if (id === "aplicar") {
+    const ol = el("ol","todo"); p.aplicar.forEach(t => ol.append(el("li",null,t))); f.append(ol);
+  } else {
+    const g = el("div","areas");
+    for (const [area, items] of Object.entries(p.sirve)) {
+      const c = el("div","area"); c.append(el("h4",null,area));
+      const ul = el("ul"); items.forEach(t => ul.append(el("li",null,t))); c.append(ul); g.append(c);
+    }
+    f.append(g);
+    if (p.notaSirve) f.append(el("p","note",p.notaSirve));
+  }
+  return f;
+}
+
+function pestana(p, id){
+  $("#panel").replaceChildren(contenido(p,id));
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.id === id)));
+}
+
+function abrir(p, origen){
+  abierto = p; lastFocus = origen;
+  const top = $("#top");
+  top.classList.toggle("has-cover", !!p.cover);
+  if (p.cover) top.style.setProperty("--cover", 'url("' + p.cover + '")'); else top.style.removeProperty("--cover");
+  $("#sheet-tag").textContent = p.n + " · " + p.tema;
+  $("#sheet-title").textContent = p.titulo;
+  $("#meta").textContent = p.entrevistado + " · " + p.canal + " · apuntes del " + p.fecha;
+  const tabs = $("#tabs"); tabs.replaceChildren();
+  for (const [id,label] of PESTANAS) {
+    const b = el("button","tab",label); b.type = "button"; b.dataset.id = id; b.setAttribute("role","tab");
+    b.addEventListener("click", () => pestana(p,id)); tabs.append(b);
+  }
+  pestana(p,"resumen");
+  $("#ov").classList.add("open"); $("#ov").scrollTop = 0;
+  $("#close").focus();
+}
+function cerrar(){ $("#ov").classList.remove("open"); abierto = null; if (lastFocus) lastFocus.focus(); }
+
+$("#close").addEventListener("click", cerrar);
+$("#ov").addEventListener("click", e => { if (e.target.id === "ov") cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && abierto) cerrar(); });
+$("#q").addEventListener("input", e => { consulta = e.target.value.trim().toLowerCase(); pintarFilas(); });
+
+pintarChips(); pintarFilas();
+</script>
+</body>
+</html>
