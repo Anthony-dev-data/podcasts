@@ -55,31 +55,31 @@ h1 span{color:var(--yellow);text-shadow:3px 3px 0 var(--ink)}
 .overlay{position:fixed;inset:0;background:rgb(18 18 10 / .82);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px;z-index:10}
 .overlay.open{display:flex}
 .sheet{background:var(--ink);color:var(--cream);border-top:6px solid var(--yellow);box-shadow:9px 9px 0 var(--olive);width:min(940px,100%);border-radius:24px;overflow:hidden}
-.sheet-top{padding:26px 24px 18px;position:relative;background-size:cover;background-position:center}
+.sheet-top{padding:30px 28px 26px;position:relative;background-size:cover;background-position:center}
 .sheet-top.has-cover{background-image:linear-gradient(180deg,rgb(11 11 11 / .55),rgb(11 11 11 / .95)),var(--cover)}
 .close{position:absolute;top:12px;right:12px;background:var(--yellow);color:var(--ink);border:0;width:38px;height:38px;font-size:1.1rem;font-weight:700;cursor:pointer;border-radius:50%}
-.sheet h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.18;letter-spacing:0;margin:6px 48px 10px 0;text-wrap:balance}
-.meta{color:var(--dim);font-size:.92rem;margin:0}
+.sheet h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.18;letter-spacing:0;margin:8px 48px 16px 0;text-wrap:balance}
+.meta{color:var(--dim);font-size:.92rem;margin:0;line-height:1.6}
 .tabs{display:flex;gap:6px;border-bottom:2px solid var(--olive);padding:0 16px;overflow-x:auto}
 .tab{background:none;border:0;color:var(--dim);font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:9px 18px;margin:8px 0;cursor:pointer;white-space:nowrap;border-radius:999px}
 .tab[aria-selected="true"]{background:var(--yellow);color:var(--ink)}
-.panel{padding:22px 24px 30px}
-.panel p{max-width:68ch;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.pill{background:var(--card-2);border-top:3px solid var(--yellow);padding:16px;border-radius:16px}
+.panel{padding:30px 28px 38px}
+.panel p{max-width:68ch;margin:0 0 24px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.pill{background:var(--card-2);border-top:3px solid var(--yellow);padding:20px;border-radius:16px}
 .pill .k{font-family:var(--display);font-weight:900;font-size:2.3rem;line-height:1;color:var(--yellow)}
 .pill h4{margin:6px 0 8px;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .pill .d{margin:0 0 10px;color:var(--dim);font-size:.92rem}
 .pill .i{margin:0;font-size:.92rem;border-left:3px solid var(--yellow);padding-left:10px}
-ol.todo{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+ol.todo{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:n}
 ol.todo li{counter-increment:n;background:var(--card-2);padding:14px 16px 14px 60px;position:relative;border-radius:16px}
 ol.todo li::before{content:counter(n);position:absolute;left:16px;top:8px;font-family:var(--display);font-weight:900;font-size:1.9rem;color:var(--yellow)}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.area{background:var(--card-2);border-top:3px solid var(--yellow);padding:16px;border-radius:16px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.area{background:var(--card-2);border-top:3px solid var(--yellow);padding:20px;border-radius:16px}
 .area h4{margin:0 0 10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
-.area ul{margin:0;padding-left:18px;display:grid;gap:10px;font-size:.95rem}
+.area ul{margin:0;padding-left:18px;display:grid;gap:14px;font-size:.95rem;line-height:1.55}
 .note{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.04em;margin-top:16px}
-.btn{display:inline-block;background:var(--yellow);color:var(--ink);text-decoration:none;padding:10px 16px;font-family:var(--mono);font-weight:700;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 var(--olive);border-radius:999px}
+.btn{display:inline-block;margin-top:8px;background:var(--yellow);color:var(--ink);text-decoration:none;padding:10px 16px;font-family:var(--mono);font-weight:700;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 var(--olive);border-radius:999px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:520px){.nav{display:none}.panel{padding:18px 16px 26px}.sheet-top{padding:22px 16px 16px}}
 </style>
@@ -123,7 +123,6 @@ const PODCASTS = [
   tema:"Estrategia",
   entrevistado:"Carlos Niezen, CEO de Kasnet (empresa de pagos), exconsultor de estrategia y autor de Mentalidad Estratégica.",
   resumen:"Explica STRATEGIC, su método para planear una empresa uniendo estrategia clásica, datos y tecnología (IA). Tiene 9 pilares, agrupados en 3 bloques: estrategia, ejecución e innovación continua.",
-  nota:"Resumen hecho con Gemini, sin contrastar con el audio.",
   pilaresTitulo:"Los 9 pilares de STRATEGIC",
   pilares:[
     {k:"S", t:"Strategy · estrategia", d:"Decidir dónde competir (producto, segmento, canal, geografía, propuesta de valor) y cómo diferenciarte.", i:"Enfócate en tu core y decide qué no harás. Diferénciate con capacidades difíciles de copiar, no solo con el producto."},
@@ -162,8 +161,7 @@ const PODCASTS = [
       "Haz una revisión personal cada trimestre: qué sigue, qué se cancela.",
       "Aplica “no vengas a quejarte”: cuando veas un problema, llega con una propuesta de solución."
     ]
-  },
-  notaSirve:"Sugerencias de Claude según tu perfil. Ajústalas a tu situación."
+  }
 }
 /*PODCASTS_END*/
 ];
@@ -224,7 +222,6 @@ function contenido(p, id){
   if (id === "resumen") {
     f.append(el("p",null,p.resumen));
     const a = el("a","btn","Ver el video en YouTube"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; f.append(a);
-    if (p.nota) f.append(el("p","note",p.nota));
   } else if (id === "pilares") {
     f.append(el("p",null,p.pilaresTitulo || "Ideas principales"));
     const g = el("div","grid");
@@ -241,7 +238,6 @@ function contenido(p, id){
       const ul = el("ul"); items.forEach(t => ul.append(el("li",null,t))); c.append(ul); g.append(c);
     }
     f.append(g);
-    if (p.notaSirve) f.append(el("p","note",p.notaSirve));
   }
   return f;
 }
